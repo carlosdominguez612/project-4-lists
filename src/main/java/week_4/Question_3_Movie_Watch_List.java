@@ -303,7 +303,7 @@ public class Question_3_Movie_Watch_List {
 
         /* Part 6.
 
-        TODO Print the movie names in watchlist order, one movie per line.
+
         Include a number to indicate the movie's position in the watch list.
 
          ** Don't modify the original movies list! **
