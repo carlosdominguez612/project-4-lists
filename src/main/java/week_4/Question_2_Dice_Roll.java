@@ -22,48 +22,55 @@ import static input.InputUtils.yesNoInput;
  */
 
 public class Question_2_Dice_Roll {
-    
+
     public static final String SAME_VALUES = "All the dice have the same value!";
-    
+
     static Random rnd = new Random();   // You will use this Random number generator in your roll method.
-    
+
     public static void main(String[] args) {
-    
+
         // You don't need to modify this method.
-        
+
         // How many dice to roll?
         int numberOfDice = positiveIntInput("How many dice would you like to roll?");
-    
+
         // A do loop is similar to a while loop, but the condition is
         // checked at the end of one loop iteration.
         // So the set of dice are always rolled at least one time.
-        
+
         do {
             // Roll the dice
             List<Integer> diceValues = roll(numberOfDice);
-            
+
             // Print the dice values rolled
             System.out.println("The dice have the values: " + diceValues);
             System.out.println("The total of all dice: " + diceTotal(diceValues));
-          
+
             if (allSameValue(diceValues)) {
                 System.out.println(SAME_VALUES);
             }
-            
+
         } while (yesNoInput("Do you want to roll again?"));
     }
-    
-    
+
+
     public static List<Integer> roll(int numberOfDice) {
 
         // Use the Random rnd variable declared on line 28 to generate random numbers.
         // Don't create another Random object.
-        
-        // TODO create an ArrayList of Integer values.
-        // TODO Use a loop to roll the given number of dice. Store the values in an ArrayList and return it.
-        // TODO if the numberOfDice is 0 or negative, return an empty List.
 
-        throw new RuntimeException("Finish the roll method. Once you've written your code, remove this line otherwise your code will always crash.");   // TODO remove and replace with your code
+        // An ArrayList of Integer values.
+        List<Integer> diceValues = new ArrayList<>();
+
+        // loop to roll the given number of dice. Store the values in an ArrayList and return it.
+        // if the numberOfDice is 0 or negative, return an empty List.
+        if (numberOfDice >= 1) {
+            for (int i = 0; i < numberOfDice; i++) {
+                diceValues.add(rnd.nextInt(6) + 1); //random number between 1 and 6
+            }
+        }
+
+        return diceValues;
 
     }
 
