@@ -77,26 +77,60 @@ public class Question_2_Dice_Roll {
 
     public static int diceTotal(List<Integer> diceValues) {
 
-        // TODO if the diceValues List is null, return 0.  (hint: do this check first)
-        // TODO if the diceValues List is empty, return 0.
+        // if the diceValues List is null, return 0.  (hint: do this check first)
+        if (diceValues == null) {
+            return 0;
+        }
+        // if the diceValues List is empty, return 0.
+        if (diceValues.isEmpty()) {
+            return 0;
+        }
         
-        // TODO add up all of the values in the List and return this total.
-        // TODO this should still work for any number of dice in the diceValues List.
+        // Add up all of the values in the List and return this total.
+        // this should still work for any number of dice in the diceValues List.
+        int total = 0;
+        for (Integer diceValue : diceValues) {
+            total = total + diceValue;
+        }
 
-        throw new RuntimeException("Finish diceTotal method. Once you've written your code, remove this line otherwise your code will always crash.");   // TODO remove and replace with your code
+        return total;
     }
 
 
     public static boolean allSameValue(List<Integer> diceValues) {
+
+        boolean allSameValue = true;
+
+        // if the diceValues List is null, return false. (hint: do this check first)
+        if (diceValues == null) {
+            return false;
+        }
+        // if the diceValues List is empty, return false
+        if (diceValues.isEmpty()) {
+            return false;
+        }
     
-        // TODO if the diceValues List is null, return false. (hint: do this check first)
-        // TODO if the diceValues List is empty, return false
-    
-        // TODO return true if all of the values in the diceValues List are the same.
-        // TODO this method should work for 0 dice, 1 dice, 2 dice, 3 dice, 100 dice...
+        // returns true if all of the values in the diceValues List are the same.
+        // this method works for 0 dice, 1 dice, 2 dice, 3 dice, 100 dice...
+//        for (Integer diceValue : diceValues) {
+//            if (diceValue == diceValues.get(1)) {
+//                return true;
+//            } else {
+//                return false;
+//            }
+//        }
+        int diceOne = diceValues.get(0);
+        for (int i = 1; i < diceValues.size(); i++) {
+            if (diceOne != diceValues.get(i)) {
+                allSameValue = false;
+                break;
+            }
+        }
+
+        return allSameValue;
 
         // TODO In some games, the order of the dice matters, so don't sort or otherwise modify the diceValues list.
-        throw new RuntimeException("Finish the allSameValue method. Once you've written your code, remove this line otherwise your code will always crash.");   // TODO remove and replace with your code
+
     }
     
 }
