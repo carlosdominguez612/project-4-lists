@@ -1,7 +1,9 @@
 package week_4;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 
 import static input.InputUtils.*;
 
@@ -99,7 +101,14 @@ public class Question_3_Movie_Watch_List {
 
          */
 
-        throw new RuntimeException("Finish this method and then remove this line. Once you've written your code, remove this line otherwise your code will always crash.");  // TODO remove and replace with your code
+        for (String mov : movies) {
+            if (mov.equalsIgnoreCase(movie)) {
+                System.out.println("This movie is already in your watchlist!");
+            }
+            else {
+                movies.add(mov);
+            }
+        }
 
     }
 
@@ -121,7 +130,12 @@ public class Question_3_Movie_Watch_List {
          */
 
 
-        throw new RuntimeException("Finish this method and then remove this line. Once you've written your code, remove this line otherwise your code will always crash.");  // TODO remove and replace with your code
+        if (movies == null || movies.isEmpty()) {
+            return null;
+        } else {
+            return movies.get(0);
+        }
+
     }
 
 
@@ -152,9 +166,17 @@ public class Question_3_Movie_Watch_List {
          Hint: check if the list is null or empty first.
 
          */
+        if (movies == null || movies.isEmpty()) {
+            System.out.println("Movie not found!");
+        } else {
+            for (String mov : movies) {
+            if (mov.equalsIgnoreCase(movie)) {
+                movies.remove(mov);
+                System.out.println("Movie removed!");
+            }
+        }
+        }
 
-
-        throw new RuntimeException("Finish this method and then remove this line. Once you've written your code, remove this line otherwise your code will always crash.");  // TODO remove and replace with your code
 
     }
 
@@ -175,7 +197,17 @@ public class Question_3_Movie_Watch_List {
 
          */
 
-        throw new RuntimeException("Finish this method and then remove this line. Once you've written your code, remove this line otherwise your code will always crash.");  // TODO remove and replace with your code
+        if (movies == null || movies.isEmpty()) {
+            return null;
+        }
+
+        // Random number generator
+        Random rand = new Random();
+
+        // Getting random number and storing in String variable
+        int index = rand.nextInt(movies.size());
+        return movies.get(index);
+
     }
 
 
@@ -215,8 +247,14 @@ public class Question_3_Movie_Watch_List {
          This method will not return anything.
          */
 
+        if (movies == null || movies.isEmpty()) {
+            System.out.println("No movies");
+        } else {
 
-        throw new RuntimeException("Finish this method and then remove this line. Once you've written your code, remove this line otherwise your code will always crash.");  // TODO remove and replace with your code
+            Collections.sort(movies);
+            System.out.println(movies);
+        }
+
     }
 
 
