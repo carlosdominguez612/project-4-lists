@@ -154,8 +154,6 @@ public class Question_3_Movie_Watch_List {
 
         /* Part 3.
 
-         TODO finish this method.
-
          Remove the movie from the movies list.
          Your check should be case-insensitive.
 
@@ -178,25 +176,33 @@ public class Question_3_Movie_Watch_List {
 
          */
 
+        // Initializing boolean to false
         boolean movieInList = false;
+
+        // Initializing index - will use to retrieve index in loop
         int index = 0;
 
         if (movies == null || movies.isEmpty()) {
+            // prints this if null or empty
             System.out.println("Movie not found!");
-        } else {
+        } else { // if not null or not empty, then nested code runs
 
+            // for every String element in movies array...
             for (String element : movies) {
-                if (element.equalsIgnoreCase(movie)) {
-//                movies.remove(element);
-//                System.out.println("This movie is already in your watchlist!");
+                if (element.equalsIgnoreCase(movie)) { // ... if String element matches String movie
+                    // set boolean to true, if matches
                     movieInList = true;
+                    // grab the index of element that set boolean to true
                     index = movies.indexOf(element);
+                    // stop searching rest of list
                     break;
-                } else {
+                } else { // ... if String element does NOT match String movie, print message
                     System.out.println("Movie not found!");
                 }
             }
         }
+        /*Values of initialized variable changed, if input went through if (element.equalsIgnoreCase(movie)) block of code above.
+        * Regardless, the next block of code will execute only if boolean was set to true. */
 
         if (movieInList) {
             System.out.println("Movie removed!");
@@ -210,8 +216,6 @@ public class Question_3_Movie_Watch_List {
 
         /*
          Part 4.
-
-        TODO finish this method.
 
          Return the name of a random movie from the movies list.
 
@@ -240,7 +244,6 @@ public class Question_3_Movie_Watch_List {
 
         /* Part 5.
 
-        TODO finish this method.
 
          Print the movie names in alphabetical order, one movie per line.
 
@@ -272,29 +275,24 @@ public class Question_3_Movie_Watch_List {
          This method will not return anything.
          */
 
+        // new empty arrayList
         List<String> copyOfMovies = new ArrayList<>();
 
+        // if movies array is null or empty print message
         if (movies == null || movies.isEmpty()) {
-            System.out.println("No movies");
+            System.out.println("No movies"); // message
         } else {
+            // for each element (movie) in movies array...
             for (String movie : movies) {
-                copyOfMovies.add(movie);
+                copyOfMovies.add(movie); // add element (movie) to copyOfMovies arrayList
+                                        // can be coded with differently, hence squiggly line
             }
         }
-        Collections.sort(copyOfMovies);
+        Collections.sort(copyOfMovies); // not sorting original list, rather sorting copy of list
+        // printing elements (movie) of copyOfMovies arrayList on separate new lines
         for (String movie : copyOfMovies) {
             System.out.println(movie);
         }
-
-
-
-
-
-//        //prints each element/item in list copy (copyOfMovies) on new line
-//        for (String movie : copyOfMovies) {
-//            Collections.sort(copyOfMovies);
-//            System.out.println(movie);
-//        }
 
     }
 
@@ -323,7 +321,10 @@ public class Question_3_Movie_Watch_List {
         if (movies == null || movies.isEmpty()) {
             System.out.println("No movies");
         } else {
+            // runs through each element of movies, regardless of number of elements
             for (int i = 0; i < movies.size(); i++) {
+                // prints (index + 1) for user readability
+                // adds a ". " and adds String element at index i.
                 System.out.println((i + 1) + ". " + movies.get(i));
             }
             }
