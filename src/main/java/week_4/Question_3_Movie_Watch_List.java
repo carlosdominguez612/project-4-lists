@@ -196,8 +196,8 @@ public class Question_3_Movie_Watch_List {
                     index = movies.indexOf(element);
                     // stop searching rest of list
                     break;
-                } else { // ... if String element does NOT match String movie, print message
-                    System.out.println("Movie not found!");
+//                } else { // ... if String element does NOT match String movie, print message
+//                    System.out.println("Movie not found!");
                 }
             }
         }
@@ -207,6 +207,8 @@ public class Question_3_Movie_Watch_List {
         if (movieInList) {
             System.out.println("Movie removed!");
             movies.remove(index);
+        } else {
+            System.out.println("Movie not found!");
         }
 
     }
