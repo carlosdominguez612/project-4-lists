@@ -1,9 +1,6 @@
 package week_4;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Random;
+import java.util.*;
 
 import static input.InputUtils.*;
 
@@ -32,6 +29,7 @@ public class Question_3_Movie_Watch_List {
             String newMovieName = stringInput("Enter name of movie to watch");
             addMovie(newMovieName, movieWatchList);
         } while (yesNoInput("Add more movies?"));
+        System.out.println(movieWatchList);
 
         // Get the next movie to watch
 
@@ -100,15 +98,28 @@ public class Question_3_Movie_Watch_List {
         This method does not need to return anything.
 
          */
+//                                  this works
+//        if (movies.contains(movie)) {
+//            System.out.println("This movie is already in the watchlist!");
+//        } else {
+//            movies.add(movie);
+//        }                         this works
 
-        for (String mov : movies) {
-            if (mov.equalsIgnoreCase(movie)) {
-                System.out.println("This movie is already in your watchlist!");
+
+
+            for (String element : movies) {
+                if (element.equalsIgnoreCase(movie)) {
+                    //movies.remove(element);
+                    System.out.println("This movie is already in the watchlist!");
+
+                }
+                if (!element.equalsIgnoreCase(movie)) {
+                    movies.add(movie);
+                System.out.println("Movie added!");
+
             }
-            else {
-                movies.add(mov);
+
             }
-        }
 
     }
 
@@ -169,12 +180,16 @@ public class Question_3_Movie_Watch_List {
         if (movies == null || movies.isEmpty()) {
             System.out.println("Movie not found!");
         } else {
-            for (String mov : movies) {
-            if (mov.equalsIgnoreCase(movie)) {
-                movies.remove(mov);
-                System.out.println("Movie removed!");
+
+            for (String element : movies) {
+                if (element.equalsIgnoreCase(movie)) {
+                    movies.remove(element);
+                    System.out.println("Movie removed!");
+                    break;
+                } else {
+                    System.out.println("Movie not found!");
+                }
             }
-        }
         }
 
 
@@ -250,9 +265,10 @@ public class Question_3_Movie_Watch_List {
         if (movies == null || movies.isEmpty()) {
             System.out.println("No movies");
         } else {
-
             Collections.sort(movies);
-            System.out.println(movies);
+            for (String movie : movies) {
+                System.out.println(movie);
+            }
         }
 
     }
@@ -279,9 +295,15 @@ public class Question_3_Movie_Watch_List {
 
         This method does not return anything.
           */
-
-        throw new RuntimeException("Finish this method and then remove this line. Once you've written your code, remove this line otherwise your code will always crash.");  // TODO remove and replace with your code
-
-    }
+        if (movies == null || movies.isEmpty()) {
+            System.out.println("No movies");
+        } else {
+            for (int i = 0; i < movies.size(); i++) {
+                System.out.println((i + 1) + ". " + movies.get(i));
+            }
+            }
+        }
 
 }
+
+
