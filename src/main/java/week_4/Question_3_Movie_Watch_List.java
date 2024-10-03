@@ -71,7 +71,7 @@ public class Question_3_Movie_Watch_List {
 
         /* Part 1.
 
-        TODO finish this method.
+
 
         This method should add the String movie to the END of the movies List,
         but only if the movie is not in the list.
@@ -98,27 +98,29 @@ public class Question_3_Movie_Watch_List {
         This method does not need to return anything.
 
          */
-//                                  this works
-//        if (movies.contains(movie)) {
-//            System.out.println("This movie is already in the watchlist!");
-//        } else {
-//            movies.add(movie);
-//        }                         this works
 
+        // assume movie is not in list, unless we find it when we search the list
+        boolean movieInList = false;
 
-
+            // for every String element in movies array
             for (String element : movies) {
+                // if element is equal to movie String, then run nested code
                 if (element.equalsIgnoreCase(movie)) {
-                    //movies.remove(element);
-                    System.out.println("This movie is already in the watchlist!");
-
+                    // nested code
+                    // prints message and sets boolean to true
+                    System.out.println("This movie is already in your watchlist!");
+                    movieInList = true;
+                    break; // breaks as soon as boolean true
                 }
-                if (!element.equalsIgnoreCase(movie)) {
-                    movies.add(movie);
+            } // if element is not equal to movie String, then skip nested code
+              // and run the rest of the code below
+
+            // boolean is set to false from code above, then run nested code
+            if (!movieInList) {
+                // nested code
+                // prints message and adds String
                 System.out.println("Movie added!");
-
-            }
-
+                movies.add(movie);
             }
 
     }
@@ -127,8 +129,6 @@ public class Question_3_Movie_Watch_List {
     public static String getNextMovie(List<String> movies) {
 
         /* Part 2.
-
-        TODO finish this method.
 
          If the movies list is not null, and has as at least one movie in it,
          return the first movie in the list.
@@ -140,10 +140,10 @@ public class Question_3_Movie_Watch_List {
 
          */
 
-
+        // if movies is not Null or empty, return null String
         if (movies == null || movies.isEmpty()) {
             return null;
-        } else {
+        } else { // else return first element in array i.e. next in queue
             return movies.get(0);
         }
 
@@ -177,14 +177,20 @@ public class Question_3_Movie_Watch_List {
          Hint: check if the list is null or empty first.
 
          */
+
+        boolean movieInList = false;
+        int index = 0;
+
         if (movies == null || movies.isEmpty()) {
             System.out.println("Movie not found!");
         } else {
 
             for (String element : movies) {
                 if (element.equalsIgnoreCase(movie)) {
-                    movies.remove(element);
-                    System.out.println("Movie removed!");
+//                movies.remove(element);
+//                System.out.println("This movie is already in your watchlist!");
+                    movieInList = true;
+                    index = movies.indexOf(element);
                     break;
                 } else {
                     System.out.println("Movie not found!");
@@ -192,6 +198,10 @@ public class Question_3_Movie_Watch_List {
             }
         }
 
+        if (movieInList) {
+            System.out.println("Movie removed!");
+            movies.remove(index);
+        }
 
     }
 
@@ -262,14 +272,29 @@ public class Question_3_Movie_Watch_List {
          This method will not return anything.
          */
 
+        List<String> copyOfMovies = new ArrayList<>();
+
         if (movies == null || movies.isEmpty()) {
             System.out.println("No movies");
         } else {
-            Collections.sort(movies);
             for (String movie : movies) {
-                System.out.println(movie);
+                copyOfMovies.add(movie);
             }
         }
+        Collections.sort(copyOfMovies);
+        for (String movie : copyOfMovies) {
+            System.out.println(movie);
+        }
+
+
+
+
+
+//        //prints each element/item in list copy (copyOfMovies) on new line
+//        for (String movie : copyOfMovies) {
+//            Collections.sort(copyOfMovies);
+//            System.out.println(movie);
+//        }
 
     }
 
