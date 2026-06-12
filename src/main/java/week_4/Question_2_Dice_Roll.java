@@ -30,6 +30,7 @@ public class Question_2_Dice_Roll {
     public static void main(String[] args) {
 
         // You don't need to modify this method.
+        // test
 
         // How many dice to roll?
         int numberOfDice = positiveIntInput("How many dice would you like to roll?");
